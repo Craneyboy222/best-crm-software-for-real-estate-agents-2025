@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+  app:
+    image: node:14
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - .:/app
+    command: node src/index.js
+
+  redis:
+    image: redis:6
+    ports:
+      - '6379:6379'
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - '80:80'
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+
+  cdn:
+    image: cdn:latest
+    ports:
+      - '8080:80'
+
+networks:
+  default:
+    external:
+      name: my_network

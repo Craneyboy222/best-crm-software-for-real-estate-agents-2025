@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id    Int    @id @default(autoincrement())
+  name  String
+  email String @unique
+  role  Role
+  communications Communication[]
+  transactions  Transaction[]
+
+  @@index([email], name: "email_idx")
+}
+
+enum Role {
+  admin
+  sales
+  service
+}
+
+model Communication {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  type      CommunicationType
+  timestamp DateTime
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@index([userId], name: "userId_idx")
+}
+
+enum CommunicationType {
+  email
+  call
+  chat
+}
+
+model Pricing {
+  id                Int    @id @default(autoincrement())
+  serviceType       String
+  price             Decimal
+  communicationVolume Int
+}
+
+model Transaction {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  serviceId      Int
+  amount         Decimal
+  transactionDate DateTime
+  user           User     @relation(fields: [userId], references: [id])
+
+  @@index([userId], name: "transactionUserId_idx")
+}

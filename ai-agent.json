@@ -1,0 +1,7 @@
+{
+  "agent": {
+    "name": "KlipyAI",
+    "capabilities": ["predictive-analytics", "natural-language-processing", "automated-reporting"],
+    "apiEndpoints": ["/api/users", "/api/communications", "/api/pricing", "/api/transactions"]
+  }
+}

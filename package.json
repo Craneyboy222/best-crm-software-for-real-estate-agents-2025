@@ -1,0 +1,30 @@
+{
+  "name": "klipy-enterprise-app",
+  "version": "1.0.0",
+  "description": "A comprehensive enterprise application for sales and communication management",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node dist/index.js",
+    "lint": "eslint . --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "next": "^13.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "pg": "^8.7.1",
+    "jsonwebtoken": "^9.0.0",
+    "express-validator": "^6.14.0",
+    "ws": "^8.8.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^18.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "eslint": "^8.0.0",
+    "eslint-plugin-react": "^7.30.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "security": {
+    "contentSecurityPolicy": "default-src 'self'; script-src 'self' https://apis.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self';",
+    "xssProtection": "1; mode=block",
+    "hsts": {
+      "maxAge": 31536000,
+      "includeSubDomains": true,
+      "preload": true
+    }
+  },
+  "performance": {
+    "cache-control": "public, max-age=31536000, immutable"
+  }
+}

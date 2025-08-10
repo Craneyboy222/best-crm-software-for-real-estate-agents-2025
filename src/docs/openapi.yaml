@@ -1,0 +1,119 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Application API
+  description: API documentation for the Enterprise Application
+  version: "1.0"
+servers:
+  - url: https://api.example.com/v1
+    description: Main (production) server
+paths:
+  /api/users:
+    get:
+      summary: Retrieve users
+      responses:
+        '200':
+          description: A list of users
+    post:
+      summary: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                role:
+                  type: string
+                  enum: [admin, sales, service]
+      responses:
+        '201':
+          description: User created successfully
+  /api/communications:
+    get:
+      summary: Retrieve communication records
+      responses:
+        '200':
+          description: A list of communication records
+    post:
+      summary: Log a new communication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: integer
+                type:
+                  type: string
+                  enum: [email, call, chat]
+                timestamp:
+                  type: string
+                  format: date-time
+      responses:
+        '201':
+          description: Communication logged successfully
+  /api/pricing:
+    get:
+      summary: Retrieve pricing information
+      responses:
+        '200':
+          description: A list of pricing details
+    post:
+      summary: Update pricing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                serviceType:
+                  type: string
+                price:
+                  type: number
+                  format: float
+                communicationVolume:
+                  type: integer
+      responses:
+        '200':
+          description: Pricing updated successfully
+  /api/transactions:
+    get:
+      summary: Retrieve transaction history
+      responses:
+        '200':
+          description: A list of transactions
+    post:
+      summary: Log a new transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: integer
+                serviceId:
+                  type: integer
+                amount:
+                  type: number
+                  format: float
+                transactionDate:
+                  type: string
+                  format: date-time
+      responses:
+        '201':
+          description: Transaction logged successfully
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
